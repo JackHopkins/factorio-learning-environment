@@ -180,7 +180,7 @@ def petroleum_gas_throughput():
 @task
 def sufuric_acid_throughput():
     """Sulfuric acid throughput task"""
-    return _throughput("sufuric_acid_throughput", 16)
+    return _throughput("sufuric_acid_throughput", 250)
 
 
 @task

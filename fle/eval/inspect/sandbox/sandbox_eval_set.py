@@ -73,6 +73,26 @@ def automation_science_pack_throughput():
 
 
 @task
+def chemical_science_pack_throughput():
+    return _sandbox_throughput("chemical_science_pack_throughput", 16)
+
+
+@task
+def military_science_pack_throughput():
+    return _sandbox_throughput("military_science_pack_throughput", 16)
+
+
+@task
+def production_science_pack_throughput():
+    return _sandbox_throughput("production_science_pack_throughput", 16)
+
+
+@task
+def utility_science_pack_throughput():
+    return _sandbox_throughput("utility_science_pack_throughput", 16)
+
+
+@task
 def inserter_throughput():
     return _sandbox_throughput("inserter_throughput", 16)
 
@@ -80,6 +100,21 @@ def inserter_throughput():
 @task
 def iron_gear_wheel_throughput():
     return _sandbox_throughput("iron_gear_wheel_throughput", 16)
+
+
+@task
+def battery_throughput():
+    return _sandbox_throughput("battery_throughput", 16)
+
+
+@task
+def engine_unit_throughput():
+    return _sandbox_throughput("engine_unit_throughput", 16)
+
+
+@task
+def low_density_structure_throughput():
+    return _sandbox_throughput("low_density_structure_throughput", 16)
 
 
 @task
@@ -94,7 +129,7 @@ def petroleum_gas_throughput():
 
 @task
 def sufuric_acid_throughput():
-    return _sandbox_throughput("sufuric_acid_throughput", 16)
+    return _sandbox_throughput("sufuric_acid_throughput", 250)
 
 
 @task

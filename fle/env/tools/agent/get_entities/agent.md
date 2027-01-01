@@ -6,24 +6,22 @@ The get_entities tool allows you to find and retrieve entities in the Factorio w
 
 ```python
 # Get entities by prototype within a radius
-entities = get_entities(prototype=Prototype.IronChest, radius=10)
+entities = get_entities({Prototype.IronChest}, radius=10)
 
 # Get entities by position
 entities = get_entities(position=Position(x=10, y=15), radius=5)
 
 # Get all entities of a certain type around the player
-entities = get_entities(prototype=Prototype.AssemblingMachine1)
+entities = get_entities({Prototype.AssemblingMachine1})
 ```
 
 The function returns a list of Entity objects that match the specified criteria.
 
 ## Parameters
 
-- `prototype`: The Prototype of entities to find (optional)
-- `position`: Position to search around (default=player's current position)
-- `radius`: Search radius in tiles (default=20)
-- `name`: Exact entity name to search for (optional)
-- `type`: Entity type category to search for (optional)
+- `entities`: Set of `Prototype` (or a single `Prototype`) to filter by (default=`set()`, returning all placed entities)
+- `position`: `Position` to search around (default=`None`, searching around the player's current position)
+- `radius`: Search radius in tiles (default=`1000`)
 
 **Search Behavior**
 
@@ -37,14 +35,14 @@ The function returns a list of Entity objects that match the specified criteria.
 
 ```python
 # Find all transport belts within 15 tiles of the player
-belts = get_entities(prototype=Prototype.TransportBelt, radius=15)
+belts = get_entities({Prototype.TransportBelt}, radius=15)
 print(f"Found {len(belts)} transport belts nearby")
 
 # Find the closest furnace to a specific position
 position = Position(x=5, y=10)
-furnaces = get_entities(prototype=Prototype.StoneFurnace, position=position, radius=30)
+furnaces = get_entities({Prototype.StoneFurnace}, position=position, radius=30)
 if furnaces:
-    closest_furnace = min(furnaces, key=lambda entity: entity.position.distance_to(position))
+    closest_furnace = min(furnaces, key=lambda entity: entity.position.distance(position))
     print(f"Closest furnace is at {closest_furnace.position}")
 ```
 
@@ -62,30 +60,20 @@ if furnaces:
 1. **Efficient Searching**
 
 ```python
-# Instead of searching the entire map:
-def find_resource_patch(resource_type: Prototype):
-    # Start with a reasonable radius
-    for radius in [20, 40, 60, 80]:
-        resources = get_entities(prototype=resource_type, radius=radius)
-        if resources:
-            return resources
+# `get_entities` reports entities that have been PLACED. It does not find ore, coal, stone, or
+# water. Use `nearest` for where a resource is, and `get_resource_patch` for how much is there:
+ore_position = nearest(Resource.IronOre)
+patch = get_resource_patch(Resource.IronOre, ore_position, radius=20)
 
-    # If still not found, search in different directions
-    for direction in [(50, 0), (0, 50), (-50, 0), (0, -50)]:
-        pos = Position(x=player.position.x + direction[0],
-                       y=player.position.y + direction[1])
-        resources = get_entities(prototype=resource_type, position=pos, radius=40)
-        if resources:
-            return resources
-
-    return []
+# `get_entities` is for reading back what you built:
+furnaces = get_entities({Prototype.StoneFurnace}, position=ore_position, radius=20)
 ```
 
 2. **Combining with Other Tools**
 
 ```python
 # Find and interact with all chests containing iron plates
-chests = get_entities(prototype=Prototype.IronChest)
+chests = get_entities({Prototype.IronChest})
 iron_containing_chests = []
 
 for chest in chests:

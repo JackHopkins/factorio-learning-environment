@@ -22,10 +22,9 @@ class GetEntities(Tool):
     ) -> List[Union[Entity, EntityGroup]]:
         """
         Get entities within a radius of a given position.
-        :param entities: Set of entity prototypes to filter by. If empty, all entities are returned.
-        :param position: Position to search around. Can be a Position object or "player" for player's position.
-        :param radius: Radius to search within.
-        :param player_only: If True, only player entities are returned, otherwise terrain features too.
+        :param entities: Set of entity prototypes (or single Prototype) to filter by. If empty, all placed entities are returned.
+        :param position: Position to search around. If None, searches around the player's current position.
+        :param radius: Radius to search within (default: 1000).
         :return: Found entities
         """
 

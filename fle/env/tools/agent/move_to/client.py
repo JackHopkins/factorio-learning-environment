@@ -52,6 +52,7 @@ class MoveTo(Tool):
 
         # Track elapsed ticks for fast forward
         ticks_before = self.game_state.instance.get_elapsed_ticks()
+        response = None
 
         try:
             if laying is not None:
